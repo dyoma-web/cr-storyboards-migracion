@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir _site && cp -r index.html robots.txt .nojekyll comun storyboard_* animatico_* _site/
+      - run: mkdir _site && cp -r index.html robots.txt .nojekyll comun storyboard_* animatico_* video_* _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
