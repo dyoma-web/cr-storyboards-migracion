@@ -50,6 +50,34 @@
     tl.fromTo('#planta', { rotation: -1.1, skewX: -0.6 }, { rotation: 1.5, skewX: 0.9, duration: 1.9, ease: 'sine.inOut', repeat: 3, yoyo: true }, 0);
     tl.fromTo('#follaje', { rotation: -0.7, skewX: 0.5 }, { rotation: 0.9, skewX: -0.8, duration: 2.3, ease: 'sine.inOut', repeat: 3, yoyo: true }, 0);
 
+    /* Globo de la funcionaria en la escena 1: está dando información (fecha y documento) */
+    gsap.set('#globo-info', { autoAlpha: 0, scale: 0.6 });
+    tl.to('#globo-info', { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'back.out(1.8)' }, 1.3);
+    tl.to('#gi-cal', { scale: 1.18, duration: 0.25, repeat: 1, yoyo: true }, 2.4).to('#gi-doc', { scale: 1.18, duration: 0.25, repeat: 1, yoyo: true }, 3.5).to('#gi-cal', { scale: 1.18, duration: 0.25, repeat: 1, yoyo: true }, 4.9);
+
+    const parpadea = (sel, t) => tl.to(sel, { opacity: 1, duration: 0.07, ease: 'none' }, t).to(sel, { opacity: 0, duration: 0.09, ease: 'none' }, t + 0.17);
+    /* Habla sin voz: la boca cerrada tapa y destapa la boca abierta de la ilustración, a ritmo de conversación */
+    const habla = (sel, t0, t1) => { let t = t0, i = 0; const pasos = [0.22, 0.16, 0.3, 0.14, 0.24, 0.42, 0.18, 0.26, 0.15, 0.34];
+      while (t < t1) { tl.to(sel, { opacity: i % 2 ? 0 : 1, duration: 0.06, ease: 'none' }, t); t += pasos[i % pasos.length]; i++; }
+      tl.to(sel, { opacity: 0, duration: 0.06, ease: 'none' }, t1); };
+
+    /* Escena 1 (guía de animación): la funcionaria habla y parpadea; la señora de la fila parpadea, baja la mirada a su carpeta y la sube */
+    habla('#e1-boca-func', 0.5, E.e2 + 0.6);
+    parpadea('#e1-ojos-func', 1.7); parpadea('#e1-ojos-func', 4.6);
+    parpadea('#e1-ojo-senora', 1.0); parpadea('#e1-ojo-senora', 5.4);
+    tl.to('#e1-mirada-senora', { opacity: 1, duration: 0.28, ease: 'sine.inOut' }, 2.5).to('#e1-mirada-senora', { opacity: 0, duration: 0.28, ease: 'sine.inOut' }, 4.3);
+
+    /* Escena 6: la funcionaria responde (sin voz) y las dos parpadean */
+    habla('#e6-boca-func', E.e6 + 0.5, E.e7 + 0.8);
+    parpadea('#e6-ojos-func', E.e6 + 1.5); parpadea('#e6-ojos-func', E.e6 + 4.0);
+    parpadea('#e6-ojo-senora', E.e6 + 1.0); parpadea('#e6-ojo-senora', E.e6 + 3.3);
+
+    /* Plantas pequeñas que se mecen mientras su escena está en pantalla */
+    [['#e1', 0, E.e2 + 1], ['#e6', E.e6, E.e8 - E.e6]].forEach(([esc, t0, dur]) => document.querySelectorAll(esc + ' .mece').forEach((el) => {
+      const g = +el.dataset.g, seg = +el.dataset.s;
+      tl.fromTo(el, { rotation: -g * 0.7, skewX: -g * 0.4 }, { rotation: g, skewX: g * 0.5, duration: seg, ease: 'sine.inOut', repeat: Math.ceil(dur / seg), yoyo: true }, t0);
+    }));
+
     /* 2 · La pregunta */
     pasa('#e1', '#e2', E.e2);
     tl.fromTo('#e2 .plano', { scale: 1.12, xPercent: -3 }, { scale: 1.03, xPercent: 0, duration: E.e3 - E.e2 + 1, ease: 'sine.out' }, E.e2);
@@ -57,7 +85,6 @@
     tl.to('#globo-madre', { autoAlpha: 0, scale: 0.92, duration: 0.35 }, E.e3 - 0.5);
 
     /* 2b · Parpadeo de las dos mujeres y boca de la madre al ritmo de su voz */
-    const parpadea = (sel, t) => tl.to(sel, { opacity: 1, duration: 0.07, ease: 'none' }, t).to(sel, { opacity: 0, duration: 0.09, ease: 'none' }, t + 0.17);
     parpadea('#ojo-madre', E.e2 + 0.5); parpadea('#ojos-func', E.e2 + 1.9); parpadea('#ojo-madre', VOZ.m1 + 2.0); parpadea('#ojos-func', E.e3 - 0.9);
     let ant = 0;
     ((window.CARAS_E2 || {}).boca_curva || []).concat([0]).forEach((v, i) => { if (v !== ant) { tl.to('#boca-madre', { opacity: v, duration: 0.05, ease: 'none' }, VOZ.m1 + i / 30); ant = v; } });
