@@ -8,7 +8,7 @@
   const D = window.AUDIO || {}, B = window.BOCAS || {};
   const planos = [E.e2, 13.4, E.e3, E.e4, E.e5, E.e6, E.e6b, E.e7];
   const audios = Object.keys(VOZ).filter((id) => D[id]).map((id) => ({ t: VOZ[id], dur: D[id], src: 'audio/' + id + '.mp3' }));
-  audios.push({ t: 0, dur: FIN, src: 'audio/fondo.mp3' });   // música y efectos ya mezclados (mezcla.json); el MP4 usa la misma mezcla
+  audios.push({ t: 0, dur: FIN, src: 'audio/fondo.mp3?v=4' });   // música y efectos ya mezclados (mezcla.json); el MP4 usa la misma mezcla
   const fin = (id) => VOZ[id] + (D[id] || 4) + 0.25;
   const parte = (id, fr) => VOZ[id] + (D[id] || 4) * fr;
 
@@ -17,22 +17,22 @@
     { t: E.e4, nombre: 'La beca' }, { t: E.e5, nombre: 'En la puerta' }, { t: E.e6, nombre: 'Sofía se aleja' }, { t: E.e6b, nombre: 'La pregunta' }, { t: E.e7, nombre: 'Créditos' },
   ];
   const subtitulos = [
-    { a: VOZ.g1, b: parte('g1', 0.5), quien: 'Gaby', texto: 'Sofía tiene trece años, llegó de Nicaragua con su madre' },
-    { a: parte('g1', 0.5), b: fin('g1'), quien: 'Gaby', texto: 'y es la mejor de su clase en matemáticas.' },
-    { a: VOZ.d1, b: fin('d1'), quien: 'Docente', texto: '«La güila de Nicaragua ilegal volvió a sacar la mejor nota, ¿no?»' },
-    { a: VOZ.g2, b: fin('g2'), quien: 'Gaby', texto: 'Es una frase que se oye tanto que ya no se oye.' },
-    { a: VOZ.g3, b: fin('g3'), quien: 'Gaby', texto: 'En noviembre, la docente guía piensa en Sofía para una beca por necesidad económica.' },
-    { a: VOZ.g4, b: fin('g4'), quien: 'Gaby', texto: 'Pero recuerda el comentario y da por hecho que no hay nada que hacer.' },
-    { a: VOZ.dg1, b: fin('dg1'), quien: 'Docente guía', texto: '«Sin documentos no se puede.»' },
-    { a: VOZ.m1, b: fin('m1'), quien: 'Madre de Sofía', texto: '«Entonces mejor no solicitarla. No quiero llamar la atención.»' },
-    { a: VOZ.g5, b: parte('g5', 0.5), quien: 'Gaby', texto: 'Nadie les explicó que existe un camino para que Sofía tenga un documento de identidad,' },
-    { a: parte('g5', 0.5), b: fin('g5'), quien: 'Gaby', texto: 'y que ese camino puede empezar en su propio colegio.' },
-    { a: VOZ.g6, b: fin('g6'), quien: 'Gaby', texto: 'Hay una Sofía en casi todos los centros educativos: ¿qué habría dicho usted?' },
+    { a: VOZ.g1, b: parte('g1', 0.5), texto: 'Sofía tiene trece años, llegó de Nicaragua con su madre' },
+    { a: parte('g1', 0.5), b: fin('g1'), texto: 'y es la mejor de su clase en matemáticas.' },
+    { a: VOZ.d1, b: fin('d1'), texto: '«La güila de Nicaragua ilegal volvió a sacar la mejor nota, ¿no?»' },
+    { a: VOZ.g2, b: fin('g2'), texto: 'Es una frase que se oye tanto que ya no se oye.' },
+    { a: VOZ.g3, b: fin('g3'), texto: 'En noviembre, la docente guía piensa en Sofía para una beca por necesidad económica.' },
+    { a: VOZ.g4, b: fin('g4'), texto: 'Pero recuerda el comentario y da por hecho que no hay nada que hacer.' },
+    { a: VOZ.dg1, b: fin('dg1'), texto: '«Sin documentos no se puede.»' },
+    { a: VOZ.m1, b: fin('m1'), texto: '«Entonces mejor no solicitarla. No quiero llamar la atención.»' },
+    { a: VOZ.g5, b: parte('g5', 0.5), texto: 'Nadie les explicó que existe un camino para que Sofía tenga un documento de identidad,' },
+    { a: parte('g5', 0.5), b: fin('g5'), texto: 'y que ese camino puede empezar en su propio colegio.' },
+    { a: VOZ.g6, b: fin('g6'), texto: 'Hay una Sofía en casi todos los centros educativos: ¿qué habría dicho usted?' },
   ];
 
   function construir(tl) {
     gsap.set(['#e2', '#e3', '#e4', '#e5', '#e6', '#e6b', '#e7', '#negro'], { autoAlpha: 0 });
-    gsap.set(['#e2-miran-mujer', '#e2-miran-barba', '#e3-suelta', '#e4-duda', '#e5-baja'], { opacity: 0 });
+    gsap.set(['#e2-habla', '#e2-miran-mujer', '#e2-miran-barba', '#e3-suelta', '#e4-duda', '#e5-baja'], { opacity: 0 });
     const corte = (de, a, t) => { tl.set(a, { autoAlpha: 1 }, t); tl.set(de, { autoAlpha: 0 }, t); };
     const pasa = (de, a, t, dur = 0.8) => { tl.to(a, { autoAlpha: 1, duration: dur, ease: 'power1.inOut' }, t); tl.set(de, { autoAlpha: 0 }, t + dur); };
     const parpadea = (sel, t, lento) => tl.to(sel, { opacity: 1, duration: lento ? 0.16 : 0.07, ease: 'none' }, t).to(sel, { opacity: 0, duration: lento ? 0.2 : 0.09, ease: 'none' }, t + (lento ? 0.45 : 0.17));
@@ -52,6 +52,8 @@
     /* 2 · Sala de profesores: corte seco. Los dos sentados miran a quien habla y bajan los ojos al oír la palabra */
     corte('#e1', '#e2', E.e2);
     tl.fromTo('#e2 .plano', { scale: 1.04, xPercent: 1 }, { scale: 1.09, xPercent: 2, duration: 5.4, ease: 'sine.inOut' }, E.e2);
+    /* El docente de espaldas gira la cabeza, dice la frase con su voz y vuelve a su posición */
+    cambia('#e2-habla', VOZ.d1 - 0.35, 1, 0.17); habla('#e2-boca-docente', 'd1'); cambia('#e2-habla', fin('d1') + 0.15, 0, 0.2);
     cambia('#e2-miran-mujer', E.e2 + 0.7, 1); cambia('#e2-miran-barba', E.e2 + 0.95, 1);
     cambia('#e2-miran-barba', VOZ.d1 + 1.9, 0, 0.4); cambia('#e2-miran-mujer', VOZ.d1 + 2.2, 0, 0.4);
     parpadea('#e2-ojos-guia', E.e2 + 0.6); parpadea('#e2-ojos-mujer', VOZ.d1 + 3.6); parpadea('#e2-ojos-barba', VOZ.d1 + 4.4);
@@ -101,9 +103,13 @@
        uno en otro (un paso por fundido) hasta que la acera queda vacía */
     corte('#e5', '#e6', E.e6);
     tl.fromTo('#e6 .plano', { scale: 1.1, xPercent: -4 }, { scale: 1.02, xPercent: 0, duration: E.e6b - E.e6 + 1.5, ease: 'sine.out' }, E.e6);
-    gsap.set(['#e6-paso1', '#e6-paso2', '#e6-paso3'], { opacity: 0 });
-    [[1, 1.5], [2, 3.7], [3, 5.9]].forEach(([n, t]) => { tl.to('#e6-paso' + n, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, E.e6 + t); tl.set('#e6-paso' + (n - 1), { opacity: 0 }, E.e6 + t + 0.9); });
-    tl.to('#e6-paso3', { opacity: 0, duration: 1.3, ease: 'sine.inOut' }, E.e6 + 8.0);
+    if (window.Caminata && Caminata.activa) { gsap.set('.paso', { autoAlpha: 0 }); Caminata.monta(tl, E.e6); } else {
+      gsap.set(['#e6-paso1', '#e6-paso2', '#e6-paso3'], { opacity: 0 });
+      [[1, 1.5], [2, 3.7], [3, 5.9]].forEach(([n, t]) => { tl.to('#e6-paso' + n, { opacity: 1, duration: 0.9, ease: 'sine.inOut' }, E.e6 + t); tl.set('#e6-paso' + (n - 1), { opacity: 0 }, E.e6 + t + 0.9); });
+      tl.to('#e6-paso3', { opacity: 0, duration: 1.3, ease: 'sine.inOut' }, E.e6 + 8.0);
+    }
+    /* Las nubes pasan despacio por detrás del techo y del árbol */
+    tl.fromTo('#e6-nubes', { xPercent: -1.2 }, { xPercent: 2.2, duration: E.e6b - E.e6 + 1.5, ease: 'none' }, E.e6);
     mece('#e6', E.e6, E.e6b - E.e6 + 1.5);
 
     /* 6b · Fundido a la silla vacía de la sala de profesores; la pregunta entra 2,2 s después de empezar la última frase y se queda */

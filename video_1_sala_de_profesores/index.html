@@ -37,6 +37,7 @@
   <div class="escena" id="e2"><div class="plano">
     <img class="capa" src="img/v2_sala.jpg" alt="">
     <img class="mece" data-capa="e2_planta" alt="">
+    <img class="estado" id="e2-habla" data-capa="e2_habla" alt=""><img class="parche" id="e2-boca-docente" data-capa="e2_boca_docente" alt="">
     <img class="estado" id="e2-miran-mujer" data-capa="e2_miran_mujer" alt=""><img class="estado" id="e2-miran-barba" data-capa="e2_miran_barba" alt="">
     <img class="parche" id="e2-ojos-mujer" data-capa="e2_ojos_mujer" alt=""><img class="parche" id="e2-ojos-barba" data-capa="e2_ojos_barba" alt=""><img class="parche" id="e2-ojos-guia" data-capa="e2_ojos_guia" alt="">
     <svg class="vapor" style="left:1352px;top:432px" viewBox="0 0 70 120"><path d="M22 118 C 6 92, 38 74, 22 48 S 30 14, 20 2"/><path d="M46 118 C 60 90, 30 72, 46 46 S 40 16, 50 4"/></svg>
@@ -70,8 +71,9 @@
   </div></div>
   <!-- 6 · Sofía se aleja -->
   <div class="escena" id="e6"><div class="plano">
-    <img class="capa" src="img/v6_calle.jpg" alt="">
-    <img class="mece" data-capa="e6_arbol_a" alt=""><img class="mece" data-capa="e6_arbol_b" alt="">
+    <img class="capa" src="img/v6_calle.jpg?v=4" alt="">
+    <img class="estado" id="e6-nubes" data-capa="e6_nubes" alt=""><img class="estado" data-capa="e6_frente" alt="">
+    <img class="mece" data-capa="e6_copa4" alt=""><img class="mece" data-capa="e6_copa2" alt=""><img class="mece" data-capa="e6_copa3" alt=""><img class="mece" data-capa="e6_copa1" alt=""><img class="mece" data-capa="e6_copa5" alt=""><img class="mece" data-capa="e6_copa6" alt=""><img class="mece" data-capa="e6_copa0" alt=""><img class="mece" data-capa="e6_copa7" alt=""><img class="mece" data-capa="e6_copa8" alt=""><img class="estado" data-capa="e6_delante" alt="">
     <img class="estado paso" id="e6-paso0" data-capa="e6_paso0" alt=""><img class="estado paso" id="e6-paso1" data-capa="e6_paso1" alt=""><img class="estado paso" id="e6-paso2" data-capa="e6_paso2" alt=""><img class="estado paso" id="e6-paso3" data-capa="e6_paso3" alt="">
   </div></div>
   <!-- 6b · La silla vacía y la pregunta -->
@@ -92,9 +94,9 @@
 </div>
 <script src="../comun/lib/gsap.min.js"></script>
 <script src="../comun/motor.js"></script>
-<script src="audio/duraciones.js"></script>
-<script src="capas.js"></script>
-<script src="bocas.js"></script>
+<script src="audio/duraciones.js?v=4"></script>
+<script src="capas.js?v=4"></script>
+<script src="bocas.js?v=4"></script>
 <script>
   /* Cada capa toma su imagen y su posición de capas.js (lo escribe preparar.py). */
   document.querySelectorAll('[data-capa]').forEach((el) => { const n = el.dataset.capa, c = window.CAPAS[n];
@@ -102,6 +104,7 @@
     if (c.ox !== undefined) el.style.transformOrigin = c.ox + '% ' + c.oy + '%';
     if (c.grados) { el.dataset.g = c.grados; el.dataset.s = c.seg; } });
 </script>
-<script src="escenas.js"></script>
+<script src="caminata.js?v=4"></script>
+<script src="escenas.js?v=4"></script>
 </body>
 </html>

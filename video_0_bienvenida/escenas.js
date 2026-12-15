@@ -17,19 +17,19 @@
     { t: E.e4, nombre: 'Tres instituciones' }, { t: E.e5, nombre: 'Quiénes acompañan' }, { t: E.e6, nombre: 'La respuesta empieza' }, { t: E.e7, nombre: 'Cierre' }, { t: E.e8, nombre: 'Créditos' },
   ];
   const subtitulos = [
-    { a: VOZ.g1, b: fin('g1'), quien: 'Gaby', texto: 'Es un lunes de febrero.' },
-    { a: VOZ.g2, b: fin('g2'), quien: 'Gaby', texto: 'Una madre espera su turno en la ventanilla de la escuela.' },
-    { a: VOZ.m1, b: fin('m1') + 0.5, quien: 'Madre', texto: '«¿Qué tengo que hacer para que mi hijo tenga documentos?»' },
-    { a: VOZ.g3, b: fin('g3'), quien: 'Gaby', texto: 'Quien está al otro lado puede ser usted.' },
-    { a: VOZ.g4, b: fin('g4'), quien: 'Gaby', texto: 'Queremos que, ese lunes, la respuesta sea clara, correcta y amable.' },
-    { a: VOZ.g5, b: parte('g5', 0.52), quien: 'Gaby', texto: 'Lo que va a recorrer son las pautas que el MEP, la DGME y el PANI acordaron' },
-    { a: parte('g5', 0.52), b: fin('g5'), quien: 'Gaby', texto: 'para promover la regularización migratoria de las personas estudiantes.' },
-    { a: VOZ.g6, b: fin('g6'), quien: 'Gaby', texto: 'El MEP promueve, la DGME ejecuta y el PANI protege.' },
-    { a: VOZ.g7, b: parte('g7', 0.4), quien: 'Gaby', texto: 'Andrés hace las preguntas que usted se haría;' },
-    { a: parte('g7', 0.4), b: parte('g7', 0.79), quien: 'Gaby', texto: 'Charly explica los trámites y los documentos;' },
-    { a: parte('g7', 0.79), b: fin('g7'), quien: 'Gaby', texto: 'yo reflexiono con usted.' },
-    { a: VOZ.g8, b: fin('g8'), quien: 'Gaby', texto: 'Son cuatro bloques de una hora: por qué importa, la identificación, la información y el trámite, y el seguimiento.' },
-    { a: VOZ.g9, b: fin('g9'), quien: 'Gaby', texto: 'Al terminar, usted sabrá qué decirle a esa madre.' },
+    { a: VOZ.g1, b: fin('g1'), texto: 'Es un lunes de febrero.' },
+    { a: VOZ.g2, b: fin('g2'), texto: 'Una madre espera su turno en la ventanilla de la escuela.' },
+    { a: VOZ.m1, b: fin('m1') + 0.5, texto: '«¿Qué tengo que hacer para que mi hijo tenga documentos?»' },
+    { a: VOZ.g3, b: fin('g3'), texto: 'Quien está al otro lado puede ser usted.' },
+    { a: VOZ.g4, b: fin('g4'), texto: 'Queremos que, ese lunes, la respuesta sea clara, correcta y amable.' },
+    { a: VOZ.g5, b: parte('g5', 0.52), texto: 'Lo que va a recorrer son las pautas que el MEP, la DGME y el PANI acordaron' },
+    { a: parte('g5', 0.52), b: fin('g5'), texto: 'para promover la regularización migratoria de las personas estudiantes.' },
+    { a: VOZ.g6, b: fin('g6'), texto: 'El MEP promueve, la DGME ejecuta y el PANI protege.' },
+    { a: VOZ.g7, b: parte('g7', 0.4), texto: 'Andrés hace las preguntas que usted se haría;' },
+    { a: parte('g7', 0.4), b: parte('g7', 0.79), texto: 'Charly explica los trámites y los documentos;' },
+    { a: parte('g7', 0.79), b: fin('g7'), texto: 'yo reflexiono con usted.' },
+    { a: VOZ.g8, b: fin('g8'), texto: 'Son cuatro bloques de una hora: por qué importa, la identificación, la información y el trámite, y el seguimiento.' },
+    { a: VOZ.g9, b: fin('g9'), texto: 'Al terminar, usted sabrá qué decirle a esa madre.' },
   ];
 
   function construir(tl) {
