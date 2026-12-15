@@ -7,7 +7,7 @@
   const VOZ = { g1: 1.0, d1: 9.2, g2: 17.8, g3: 25.3, g4: 30.9, dg1: 37.2, m1: 40.2, g5: 46.0, g6: 56.3 };
   const D = window.AUDIO || {}, B = window.BOCAS || {};
   const planos = [E.e2, 13.4, E.e3, E.e4, E.e5, E.e6, E.e6b, E.e7];
-  const audios = Object.keys(VOZ).filter((id) => D[id]).map((id) => ({ t: VOZ[id], dur: D[id], src: 'audio/' + id + '.mp3' }));
+  const audios = Object.keys(VOZ).filter((id) => D[id]).map((id) => ({ t: VOZ[id], dur: D[id], src: 'audio/' + id + '.mp3?v=5' }));
   audios.push({ t: 0, dur: FIN, src: 'audio/fondo.mp3?v=4' });   // música y efectos ya mezclados (mezcla.json); el MP4 usa la misma mezcla
   const fin = (id) => VOZ[id] + (D[id] || 4) + 0.25;
   const parte = (id, fr) => VOZ[id] + (D[id] || 4) * fr;
