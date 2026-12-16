@@ -121,5 +121,7 @@
     tl.from(['#l-mep', '#e7 .logos i', '#l-unicef'], { y: 30, autoAlpha: 0, duration: 0.7, stagger: 0.18 }, E.e7 + 0.4);
     tl.from('#curso', { y: 24, autoAlpha: 0, duration: 0.8 }, E.e7 + 1.1);
   }
-  Motor.iniciar({ duracion: FIN, escenas, subtitulos, audios, planos, construir });
+  /* Con window.VIDEO_MP4 (reproductor.html, la página que se publica) se reproduce el MP4; sin él (index.html) se dibuja en vivo, para editar y exportar */
+  const mp4 = window.VIDEO_MP4;
+  Motor.iniciar(mp4 ? { duracion: FIN, escenas, subtitulos, planos, video: mp4, portada: window.VIDEO_PORTADA } : { duracion: FIN, escenas, subtitulos, audios, planos, construir });
 })();

@@ -6,12 +6,26 @@
    - audios (opcional): [{ t, dur, src }] pistas de voz que suenan a partir del segundo t.
    - planos (opcional): [segundos] cambios grandes de imagen o personajes; por defecto, el inicio de cada escena.
      Los usa el modo revisión: un comentario hecho sobre el video se ve hasta el siguiente cambio de plano.
+   - video (opcional): ruta de un MP4 ya renderizado, con su audio. Reemplaza a construir y audios: la página solo lo reproduce.
    Dentro de un <iframe> el reproductor habla con la página que lo contiene (protocolo rv-media del hub de revisión):
    informa el tiempo y recibe órdenes de pausa, salto y las marcas de comentarios para la barra de tiempo.
    Parámetros de la URL: ?t=12.5 (abre en ese segundo, en pausa) · ?captura=1 (oculta el reproductor) · ?subs=0. */
 window.Motor = (function () {
   const $ = (s) => document.querySelector(s);
   const fmt = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+  /* Un MP4 con las mismas órdenes que usa el reproductor con la línea de tiempo de GSAP */
+  function deVideo(cfg, escenario) {
+    const v = document.createElement('video'); v.src = cfg.video; v.preload = 'auto'; v.playsInline = true; if (cfg.portada) v.poster = cfg.portada;
+    Object.assign(v.style, { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', background: '#12172b' }); escenario.prepend(v);
+    let avisa = () => {};
+    const ir = (t) => { if (t !== undefined && t !== null) v.currentTime = t; }, anda = () => { const p = v.play(); if (p) p.catch(() => avisa()); };
+    const paso = () => { avisa(); if (!v.paused && !v.ended) requestAnimationFrame(paso); };
+    v.addEventListener('play', () => requestAnimationFrame(paso)); ['pause', 'seeked', 'ended', 'loadedmetadata'].forEach((e) => v.addEventListener(e, () => avisa()));
+    const yo = { video: v, time: () => (v.ended ? cfg.duracion : v.currentTime), paused(x) { if (x === undefined) return v.paused; if (x) v.pause(); else anda(); return yo; },
+      pause(t) { v.pause(); ir(t); return yo; }, play(t) { ir(t); anda(); return yo; }, restart() { ir(0); anda(); return yo; }, eventCallback(n, f) { if (n === 'onUpdate') avisa = f; return yo; } };
+    return yo;
+  }
 
   function iniciar(cfg) {
     const q = new URLSearchParams(location.search);
@@ -28,9 +42,8 @@ window.Motor = (function () {
     const subs = document.createElement('p'); subs.id = 'subs'; subs.setAttribute('aria-live', 'off');
     subs.innerHTML = '<b></b><span></span>'; escenario.appendChild(subs);
 
-    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-    cfg.construir(tl);
-    tl.set({}, {}, cfg.duracion);            // fija la duración total
+    const tl = cfg.video ? deVideo(cfg, escenario) : gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+    if (!cfg.video) { cfg.construir(tl); tl.set({}, {}, cfg.duracion); }            // fija la duración total
 
     const play = $('#btn-play'), barra = $('#barra'), tiempo = $('#tiempo'), caps = $('#capitulos');
     barra.max = cfg.duracion; barra.step = 0.05;
