@@ -5,7 +5,7 @@
   const D = window.AUDIO || {}, B = window.BOCAS || {};
   const planos = [E.e2, E.e3, E.e4, E.e5, E.e6, 57.2, E.e7];
   const audios = Object.keys(VOZ).filter((id) => D[id]).map((id) => ({ t: VOZ[id], dur: D[id], src: 'audio/' + id + '.mp3' }));
-  audios.push({ t: 0, dur: FIN, src: 'audio/fondo.mp3?v=1' });
+  audios.push({ t: 0, dur: FIN, src: 'audio/fondo.mp3?v=3' });
   const fin = (id) => VOZ[id] + (D[id] || 4) + 0.25;
 
   const escenas = [
@@ -46,14 +46,18 @@
     /* 1 · Amanecer: la cámara se acerca a doña Marta y Kevin; él levanta la mirada hacia ella y ella se la devuelve */
     tl.fromTo('#e1 .plano', { scale: 1.02, xPercent: 0, yPercent: 0 }, { scale: 1.2, xPercent: 8, yPercent: 2, duration: E.e2, ease: 'sine.inOut' }, 0);
     tl.fromTo('#e1-cielo', { xPercent: -0.4, scale: 1.02 }, { xPercent: 0.9, scale: 1.02, duration: E.e2, ease: 'none' }, 0);
-    tl.from('#reloj', { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: 'back.out(1.6)' }, 1.4); tl.to('#reloj', { autoAlpha: 0, duration: 0.4 }, 4.6);
+    tl.from('#reloj', { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: 'back.out(1.6)' }, 1.4);
+    /* Las manecillas avanzan de 6:30 a 6:40 mientras el reloj está en pantalla (comentario #23) */
+    tl.fromTo('#aguja-m', { attr: { transform: 'rotate(180 50 50)' } }, { attr: { transform: 'rotate(240 50 50)' }, duration: 2.6, ease: 'sine.inOut' }, 1.6);
+    tl.fromTo('#aguja-h', { attr: { transform: 'rotate(195 50 50)' } }, { attr: { transform: 'rotate(200 50 50)' }, duration: 2.6, ease: 'sine.inOut' }, 1.6);
+    tl.to('#reloj', { autoAlpha: 0, duration: 0.4 }, 4.6);
     gsap.set(['#e1-mira-marta', '#e1-mira-kevin'], { opacity: 0 });
     parpadea('#e1-ojos-marta', 1.7); parpadea('#e1-ojos-kevin', 2.6); parpadea('#e1-ojos-marta', 4.3);
     cambia('#e1-mira-kevin', 5.0, 1, 0.22); cambia('#e1-mira-marta', 5.8, 1, 0.22);
     mece('#e1', 0, E.e2);
 
     /* 2 · Ventanilla 1: ordena papeles, levanta la vista y dice que no con la mano. Marta baja la mirada y corte seco */
-    corte('#e1', '#e2', E.e2); chip('#chip2', E.e2 + 0.25);
+    corte('#e1', '#e2', E.e2); chip('#chip2', E.e2 + 0.25); chip('#rol2', E.e2 + 0.5);
     tl.fromTo('#e2 .plano', { scale: 1.03, xPercent: 0 }, { scale: 1.1, xPercent: -2.5, duration: E.e3 - E.e2, ease: 'sine.inOut' }, E.e2);
     gsap.set('#e2-baja-func', { opacity: 1 }); gsap.set('#e2-baja-marta', { opacity: 0 }); cambia('#e2-baja-func', E.e2 + 0.85, 0, 0.16);
     habla('#e2-boca', 'f1');
@@ -61,8 +65,8 @@
     cambia('#e2-baja-marta', VOZ.f1 + 3.7, 1, 0.3);
     mece('#e2', E.e2, E.e3 - E.e2);
 
-    /* 3 · Ventanilla 2: todo son sonrisas; la puerta del aula se cierra, la carpeta queda en la gaveta y la pantalla, apagada */
-    corte('#e2', '#e3', E.e3); chip('#chip3', E.e3 + 0.25); tl.to('#chip3', { autoAlpha: 0, duration: 0.4 }, 23.2);
+    /* 3 · Ventanilla 2: todo son sonrisas; la puerta del aula se cierra, la carpeta queda en la gaveta y el campo del sistema, vacío */
+    corte('#e2', '#e3', E.e3); chip('#chip3', E.e3 + 0.25); chip('#rol3', E.e3 + 0.5); tl.to(['#chip3', '#rol3'], { autoAlpha: 0, duration: 0.4 }, 23.2);
     tl.fromTo('#e3 .plano', { scale: 1.03 }, { scale: 1.06, duration: 7.2, ease: 'sine.inOut' }, E.e3);
     gsap.set(['#e3-puerta', '#e3-guardada'], { opacity: 0 }); gsap.set('#e3-cerrada', { opacity: 1 }); gsap.set('#e3-hoja', { scaleX: 0.29, autoAlpha: 0 });
     habla('#e3-cerrada', 'f2', true);
@@ -70,14 +74,16 @@
     tl.set('#e3-hoja', { autoAlpha: 1 }, 22.1); tl.to('#e3-hoja', { scaleX: 1, duration: 0.65, ease: 'power2.in' }, 22.1);
     tl.set('#e3-puerta', { opacity: 1 }, 22.75); tl.set('#e3-hoja', { autoAlpha: 0 }, 22.8);
     cambia('#e3-guardada', 23.5, 1, 0.22); parpadea('#e3-ojos-marta', 23.1);
-    tl.to('#e3 .plano', { scale: 1.95, xPercent: -2, yPercent: 10, duration: 4.4, ease: 'sine.inOut' }, 23.9);
+    tl.to('#e3 .plano', { scale: 2.75, xPercent: -1.4, yPercent: 4.4, duration: 3.4, ease: 'sine.inOut' }, 23.8);
+    /* El campo «Condición migratoria» sigue vacío, con el cursor parpadeando (comentario #27) */
+    tl.fromTo('#cursor', { opacity: 1 }, { opacity: 0, duration: 0.01, repeat: 25, repeatDelay: 0.5, yoyo: true }, E.e3);
     tl.to('#blanco', { autoAlpha: 1, duration: 0.4, ease: 'power1.in' }, E.e4 - 0.4); tl.to('#blanco', { autoAlpha: 0, duration: 0.5, ease: 'power1.out' }, E.e4);
     mece('#e3', E.e3, 9);
 
     /* 4 · Pasillo: llueve afuera. La docente pregunta; «¿Qué trámite?», y un segundo de silencio sobre la cara de doña Marta */
-    corte('#e3', '#e4', E.e4); chip('#chip4', E.e4 + 0.4);
+    corte('#e3', '#e4', E.e4); chip('#chip4', E.e4 + 0.4); chip('#rol4', E.e4 + 0.65);
     tl.fromTo('#e4 .plano', { scale: 1.02 }, { scale: 1.05, duration: 3.7, ease: 'sine.inOut' }, E.e4);
-    tl.to('#e4 .plano', { scale: 1.75, xPercent: 18, yPercent: 24, duration: 3.0, ease: 'sine.inOut' }, VOZ.ma1 - 0.2); tl.to('#chip4', { autoAlpha: 0, duration: 0.4 }, VOZ.ma1);
+    tl.to('#e4 .plano', { scale: 1.75, xPercent: 18, yPercent: 24, duration: 3.0, ease: 'sine.inOut' }, VOZ.ma1 - 0.2); tl.to(['#chip4', '#rol4'], { autoAlpha: 0, duration: 0.4 }, VOZ.ma1);
     gsap.set(['#e4-cerrada-doc', '#e4-cerrada-marta'], { opacity: 1 }); gsap.set('#e4-preocupada', { opacity: 0 });
     habla('#e4-cerrada-doc', 'd1', true); habla('#e4-cerrada-marta', 'ma1', true);
     parpadea('#e4-ojos-kevin', E.e4 + 0.9); parpadea('#e4-ojos-doc', VOZ.d1 + 1.0); parpadea('#e4-ojos-marta', VOZ.d1 + 1.7); parpadea('#e4-ojos-kevin', VOZ.ma1 + 0.5);
@@ -102,10 +108,7 @@
     corte('#e5', '#e6', E.e6); const M = window.Marta, w0 = E.e6; M.monta(document.querySelector('#e6 .plano'));
     tl.fromTo('#e6 .plano', { scale: 1.14, xPercent: -5, yPercent: -5.5 }, { scale: 1.02, xPercent: -0.8, yPercent: -0.8, duration: 9, ease: 'sine.inOut' }, E.e6);
     tl.fromTo('#e6-cielo', { xPercent: -0.6, scale: 1.03 }, { xPercent: 1.1, scale: 1.03, duration: E.e7 - E.e6, ease: 'none' }, E.e6);
-    tl.fromTo(M.reloj, { u: 0 }, { u: M.N, duration: M.N * M.PASO, ease: 'none' }, w0); const llega = w0 + M.N * M.PASO;
-    const guino = (t) => tl.to(M.reloj, { ojos: 1, duration: 0.07, ease: 'none' }, t).to(M.reloj, { ojos: 0, duration: 0.09, ease: 'none' }, t + 0.17);
-    guino(w0 + 1.6);
-    tl.to(M.reloj, { papel: 1, duration: 0.22, ease: 'sine.inOut' }, llega + 0.25); tl.to(M.reloj, { guarda: 1, duration: 0.24, ease: 'sine.inOut' }, VOZ.g6 + 6.3);
+    tl.fromTo(M.reloj, { c: 0 }, { c: M.N - 1, duration: (M.N - 1) / M.FPS, ease: 'none' }, w0);      // un cuadro dibujado por cada cuadro del video
     mece('#e6', E.e6, E.e7 - E.e6);
     /* Al terminar la voz, velo oscuro y la pregunta; el fondo se va a negro con la pregunta todavía en pantalla */
     gsap.set('#cierre', { autoAlpha: 0 }); tl.set('#cierre', { autoAlpha: 1 }, 57.2); tl.to('#velo', { opacity: 0.72, duration: 0.6, ease: 'power1.inOut' }, 57.0);
