@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Don Jorge llega a la reunión informativa · Video 3</title>
+<link rel="stylesheet" href="../comun/base.css?v=4">
+<style>
+ #controles{grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:11px;padding:0 16px}
+ #controles>button{min-height:38px;white-space:nowrap}
+ #controles button[aria-pressed=true]{background:#344579;border-color:#d8bd7b;color:#fff}
+ #pista,#capitulos,#barra,#capitulos button{min-width:0}
+ #barra{width:100%}
+ #capitulos button{min-height:26px;line-height:1.15}
+ #capitulos button.activo{background:#eac779;border-color:#eac779;color:#131b36}
+ #subs{font-size:38px;max-width:1640px;line-height:1.24;bottom:42px;border-radius:18px;padding:14px 28px;text-align:center;text-wrap:balance;transition:opacity .12s}
+ #estado{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);color:white;background:#1f284c;padding:8px 14px;border-radius:8px;z-index:100;font-size:14px}
+ #estado:empty{display:none}
+ @media(max-width:1120px){#capitulos button{font-size:0} #capitulos button:before{content:attr(data-n);font-size:13px}}
+ @media(max-width:900px){
+ #controles{grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:8px;padding:0 10px}
+ #controles>button{padding:7px 9px;font-size:14px} #controles #capitulos button{font-size:0;padding:2px}
+ #controles #btn-voz,#controles #btn-subs,#controles #btn-pantalla{font-size:0}
+ #controles #btn-voz:before,#controles #btn-subs:before,#controles #btn-pantalla:before{content:attr(data-corto);font-size:14px}
+ #btn-play{min-width:104px}
+ }
+ @media(max-width:660px){
+ #controles{grid-template-columns:auto 1fr auto auto auto;grid-template-rows:28px 48px;gap:1px 6px;padding:2px 8px 6px}
+ #pista{grid-row:1;grid-column:1/-1;gap:0;margin-top:17px}
+ #tiempo{font-size:12px;min-width:0;white-space:nowrap}
+ #controles #capitulos{display:none}
+ #controles #btn-play{padding:5px 7px;min-width:94px;font-size:12px}
+ #subs{font-size:52px;bottom:36px}
+ }
+ @media(max-width:385px){#controles{gap:1px 3px;padding-inline:4px} #controles>button{padding-inline:5px} #tiempo{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="marco"><div id="escenario"></div></div>
+<div id="estado" role="status" aria-live="polite"></div>
+<div id="controles">
+ <button id="btn-play" type="button">▶ Reproducir</button>
+ <span id="tiempo">0:00 / 1:30</span>
+ <div id="pista"><input id="barra" type="range" min="0" value="0" aria-label="Posición del video"><div id="capitulos"></div></div>
+ <button id="btn-subs" type="button" data-corto="CC" title="Subtítulos en español" aria-label="Subtítulos en español" aria-pressed="true">Subtítulos</button>
+ <button id="btn-voz" type="button" data-corto="AD" title="Audiodescripción con voz sintética" aria-label="Audiodescripción con voz sintética" aria-pressed="false">Audiodescripción</button>
+ <button id="btn-pantalla" type="button" data-corto="⛶" title="Pantalla completa" aria-label="Pantalla completa">Pantalla completa</button>
+</div>
+<script src="../comun/motor.js?v=4"></script>
+<script src="tiempos.js?v=2"></script>
+<script>
+(()=>{
+ const v=Motor.iniciar({...MONTAJE,video:'video.mp4?v=2',portada:'portada.jpg?v=2'}).video;
+ const cc=document.querySelector('#btn-subs'),btn=document.querySelector('#btn-voz'),msg=document.querySelector('#estado');
+ const audio=new Audio();audio.preload='none';audio.src='audiodescripcion.m4a?v=2';
+ let conAD=false,anterior=false;
+ const barra=document.querySelector('#barra');
+ function posicion(){
+   const t=Math.floor(v.currentTime||0);
+   barra.setAttribute('aria-valuetext',Math.floor(t/60)+' min '+t%60+' s de 1 min 30 s')
+ }
+ posicion();v.addEventListener('timeupdate',posicion);v.addEventListener('seeked',posicion);
+ const sincroniza=()=>{if(conAD&&Math.abs(v.currentTime-audio.currentTime)>.135) audio.currentTime=v.currentTime};
+ function normal(){conAD=false;audio.pause();v.muted=anterior;btn.setAttribute('aria-pressed','false')}
+ function problema(){if(!conAD)return;normal();msg.textContent='No se pudo cargar la audiodescripción. Continúa el audio principal.';setTimeout(()=>msg.textContent='',4200)}
+ function activar(){
+   if(!conAD||v.ended||v.paused||v.seeking)return;
+   sincroniza();
+   if(audio.paused)audio.play().catch(e=>{if(e.name!=='AbortError')problema()})
+ }
+ btn.onclick=()=>{
+   if(conAD){normal();return}
+   conAD=true;anterior=v.muted;v.muted=true;btn.setAttribute('aria-pressed','true');
+   audio.volume=v.volume;audio.playbackRate=v.playbackRate;
+   if(audio.readyState===0)audio.load();
+   sincroniza();activar()
+ };
+ audio.addEventListener('error',problema);
+ for(const ev of ['seeking','pause','ended','waiting'])v.addEventListener(ev,()=>audio.pause());
+ for(const ev of ['play','playing','seeked'])v.addEventListener(ev,activar);
+ v.addEventListener('timeupdate',()=>{if(conAD&&!v.paused&&!v.seeking&&audio.readyState>=2)sincroniza()});
+ v.addEventListener('ratechange',()=>audio.playbackRate=v.playbackRate);
+ const estado=()=>cc.setAttribute('aria-pressed',!document.body.classList.contains('sin-subs'));
+ estado();cc.addEventListener('click',estado);
+ document.querySelectorAll('#capitulos button').forEach((b,i)=>{b.dataset.n=i+1;b.setAttribute('aria-label',b.title)});
+ document.addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName==='BUTTON')e.stopPropagation()},true);
+})();
+</script>
+</body></html>
