@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Don Jorge llega a la reunión informativa · Video 3</title>
+<title>Don Jorge llega a la reunión informativa · Video 3 · Versión 3</title>
 <link rel="stylesheet" href="../comun/base.css?v=4">
 <style>
  #controles{grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:11px;padding:0 16px}
@@ -48,12 +48,12 @@
  <button id="btn-pantalla" type="button" data-corto="⛶" title="Pantalla completa" aria-label="Pantalla completa">Pantalla completa</button>
 </div>
 <script src="../comun/motor.js?v=4"></script>
-<script src="tiempos.js?v=2"></script>
+<script src="tiempos.js?v=3"></script>
 <script>
 (()=>{
- const v=Motor.iniciar({...MONTAJE,video:'video.mp4?v=2',portada:'portada.jpg?v=2'}).video;
+ const v=Motor.iniciar({...MONTAJE,video:'video.mp4?v=3',portada:'portada.jpg?v=3'}).video;
  const cc=document.querySelector('#btn-subs'),btn=document.querySelector('#btn-voz'),msg=document.querySelector('#estado');
- const audio=new Audio();audio.preload='none';audio.src='audiodescripcion.m4a?v=2';
+ const audio=new Audio();audio.preload='none';audio.src='audiodescripcion.m4a?v=3';
  let conAD=false,anterior=false;
  const barra=document.querySelector('#barra');
  function posicion(){
@@ -79,6 +79,8 @@
  audio.addEventListener('error',problema);
  for(const ev of ['seeking','pause','ended','waiting'])v.addEventListener(ev,()=>audio.pause());
  for(const ev of ['play','playing','seeked'])v.addEventListener(ev,activar);
+ audio.addEventListener('loadedmetadata',sincroniza);
+ v.addEventListener('volumechange',()=>{audio.volume=v.volume});
  v.addEventListener('timeupdate',()=>{if(conAD&&!v.paused&&!v.seeking&&audio.readyState>=2)sincroniza()});
  v.addEventListener('ratechange',()=>audio.playbackRate=v.playbackRate);
  const estado=()=>cc.setAttribute('aria-pressed',!document.body.classList.contains('sin-subs'));
