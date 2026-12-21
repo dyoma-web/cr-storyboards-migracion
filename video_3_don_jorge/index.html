@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Don Jorge llega a la reunión informativa · Video 3 · Versión 3</title>
-<link rel="stylesheet" href="../comun/base.css?v=4">
+<title>Don Jorge llega a la reunión informativa · Video 3 · Versión 8</title>
+<link rel="stylesheet" href="../comun/base.css?v=8">
 <style>
  #controles{grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:11px;padding:0 16px}
  #controles>button{min-height:38px;white-space:nowrap}
@@ -47,13 +47,13 @@
  <button id="btn-voz" type="button" data-corto="AD" title="Audiodescripción con voz sintética" aria-label="Audiodescripción con voz sintética" aria-pressed="false">Audiodescripción</button>
  <button id="btn-pantalla" type="button" data-corto="⛶" title="Pantalla completa" aria-label="Pantalla completa">Pantalla completa</button>
 </div>
-<script src="../comun/motor.js?v=4"></script>
-<script src="tiempos.js?v=3"></script>
+<script src="../comun/motor.js?v=8"></script>
+<script src="tiempos.js?v=8"></script>
 <script>
 (()=>{
- const v=Motor.iniciar({...MONTAJE,video:'video.mp4?v=3',portada:'portada.jpg?v=3'}).video;
+ const v=Motor.iniciar({...MONTAJE,video:'video.mp4?v=8',portada:'portada.jpg?v=8'}).video;
  const cc=document.querySelector('#btn-subs'),btn=document.querySelector('#btn-voz'),msg=document.querySelector('#estado');
- const audio=new Audio();audio.preload='none';audio.src='audiodescripcion.m4a?v=3';
+ const audio=new Audio();audio.preload='none';audio.src='audiodescripcion.m4a?v=8';
  let conAD=false,anterior=false;
  const barra=document.querySelector('#barra');
  function posicion(){
