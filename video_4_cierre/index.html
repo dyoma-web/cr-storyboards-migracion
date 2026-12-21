@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video 4 · Un año después</title>
+<link rel="stylesheet" href="../comun/base.css">
+<link rel="stylesheet" href="../comun/capas.css">
+</head>
+<body>
+<!-- Página que se publica (como index.html): reproduce el MP4 renderizado. La animación editable está en index.html del proyecto. -->
+<div id="marco"><div id="escenario"></div></div>
+<div id="controles">
+  <button id="btn-play" type="button">▶ Reproducir</button>
+  <span id="tiempo">0:00 / 1:06</span>
+  <div id="pista"><input id="barra" type="range" min="0" value="0" aria-label="Posición del video"><div id="capitulos"></div></div>
+  <button id="btn-subs" type="button">Subtítulos</button>
+  <button id="btn-pantalla" type="button">Pantalla completa</button>
+</div>
+<script src="../comun/motor.js?v=4"></script>
+<script src="audio/duraciones.js?v=1"></script>
+<script>window.VIDEO_MP4 = 'video.mp4?v=1'; window.VIDEO_PORTADA = 'portada.jpg?v=1';</script>
+<script src="escenas.js?v=1"></script>
+</body>
+</html>
