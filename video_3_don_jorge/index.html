@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Don Jorge llega a la reunión informativa · Video 3 · Versión 8</title>
-<link rel="stylesheet" href="../comun/base.css?v=8">
+<title>Don Jorge llega a la reunión informativa · Video 3 · Versión 9</title>
+<link rel="stylesheet" href="../comun/base.css?v=9">
 <style>
  #controles{grid-template-columns:auto auto minmax(0,1fr) auto auto auto;gap:11px;padding:0 16px}
  #controles>button{min-height:38px;white-space:nowrap}
@@ -44,16 +44,16 @@
  <span id="tiempo">0:00 / 1:30</span>
  <div id="pista"><input id="barra" type="range" min="0" value="0" aria-label="Posición del video"><div id="capitulos"></div></div>
  <button id="btn-subs" type="button" data-corto="CC" title="Subtítulos en español" aria-label="Subtítulos en español" aria-pressed="true">Subtítulos</button>
- <button id="btn-voz" type="button" data-corto="AD" title="Audiodescripción con voz sintética" aria-label="Audiodescripción con voz sintética" aria-pressed="false">Audiodescripción</button>
+ <button id="btn-voz" type="button" data-corto="AD" title="Audiodescripción" aria-label="Audiodescripción" aria-pressed="false">Audiodescripción</button>
  <button id="btn-pantalla" type="button" data-corto="⛶" title="Pantalla completa" aria-label="Pantalla completa">Pantalla completa</button>
 </div>
-<script src="../comun/motor.js?v=8"></script>
-<script src="tiempos.js?v=8"></script>
+<script src="../comun/motor.js?v=9"></script>
+<script src="tiempos.js?v=9"></script>
 <script>
 (()=>{
- const v=Motor.iniciar({...MONTAJE,video:'video.mp4?v=8',portada:'portada.jpg?v=8'}).video;
+ const v=Motor.iniciar({...MONTAJE,video:'video.mp4?v=9',portada:'portada.jpg?v=9'}).video;
  const cc=document.querySelector('#btn-subs'),btn=document.querySelector('#btn-voz'),msg=document.querySelector('#estado');
- const audio=new Audio();audio.preload='none';audio.src='audiodescripcion.m4a?v=8';
+ const audio=new Audio();audio.preload='none';audio.src='audiodescripcion.m4a?v=9';
  let conAD=false,anterior=false;
  const barra=document.querySelector('#barra');
  function posicion(){
